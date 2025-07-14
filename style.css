@@ -7,37 +7,43 @@ body {
 }
 
 .header-container {
-    
     font-family: Jazz LET, fantasy; 
-    color: black;
+    color: #364543;
     padding: 5px;
     display: flex;
-    gap: 20px;
-    justify-content: space-around;
+    gap: 40px; 
+    justify-content: center;
     align-items: center;
 }
 
 .content {
-    outline: 2px solid black;
+    outline: 2px solid #364543;
     border-radius: 5px;
     text-align: center;
+    align-items: center;
     flex: 1;
-    font-size: 10px;
+    font-size: 20px;
     padding: 5px;
+    height: 70px;
 }
 
 .masthead {
     font-size: 40px;
     text-align: center;
-    flex: 10;
+    flex: 5;
+}
+
+hr {
+    border: 1px solid;
+    color: #364543
 }
 
 .navbuttons-container {
     /* border: 2px solid black; */
     font-family: American Typewriter, serif;
-    color: black;
-    padding-top: 20px;
-    padding-bottom: 20px;
+    color: #364543;
+    padding-top: 10px;
+    padding-bottom: 10px;
     display: flex;
     gap: 20px;
     justify-content: space-around;
@@ -45,7 +51,7 @@ body {
 }
 
 .button {
-    outline: 2px solid black;
+    outline: 2px solid #364543;
     border-radius: 5px;
     font-size: 15px;
     padding: 5px;
@@ -73,7 +79,7 @@ body {
 }
 
 .page {
-    display: flex;              /* establishes flexbox conntainer */
+    display: flex;              /* establishes flexbox container */
     flex-direction: column;     /* establishes the main axis */
     align-items: center;
 
