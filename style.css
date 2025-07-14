@@ -1,76 +1,89 @@
 * {
-    
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #F5D4A9;
 }
 
-body {
-    background-color: #E8D5B7;
+.main-container {
+    display: flex;
+    flex-direction: column;
 }
 
 .header-container {
+    display: flex;
+    flex-wrap: wrap;
     font-family: Jazz LET, fantasy; 
     color: #364543;
+    /* height: 150px;    Setting a defined height would not allow containers to wrap properly */
     padding: 5px;
-    display: flex;
     gap: 40px; 
     justify-content: center;
     align-items: center;
 }
 
 .content {
+    flex: initial;
     outline: 2px solid #364543;
     border-radius: 5px;
     text-align: center;
     align-items: center;
-    flex: 1;
     font-size: 20px;
     padding: 5px;
     height: 70px;
+    width: 70px;
 }
 
 .masthead {
+    flex: 3;
     font-size: 40px;
     text-align: center;
-    flex: 5;
 }
 
 hr {
-    border: 1px solid;
+    border: 2px solid;
     color: #364543
 }
 
 .navbuttons-container {
     /* border: 2px solid black; */
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
     font-family: American Typewriter, serif;
     color: #364543;
     padding-top: 10px;
     padding-bottom: 10px;
-    display: flex;
     gap: 20px;
     justify-content: space-around;
     align-items: center;
 }
 
 .button {
+    flex: initial;
     outline: 2px solid #364543;
     border-radius: 5px;
     font-size: 15px;
     padding: 5px;
     text-align: center;
-    flex: 1;
+
 }
 
 .date {
+    flex: 1;
     font-size: 15px;
     text-align: center;
     flex: 5;
 }
 
 .main {
+    flex: 1;
     /* border: 2px solid black; */
 }
 
 .title {
     /* border: 2px solid black; */
+    flex: 1;
     font-family: American Typewriter, serif;
     font-size: 20px;
     color: black;
