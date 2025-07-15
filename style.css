@@ -25,26 +25,23 @@
     /* height: 150px;    Setting a defined height would not allow containers to wrap properly */
 }
 
-.content-left {
+.content-left, .content-right {
     flex: initial;
     outline: 2px solid #364543;
     border-radius: 5px;
     text-align: center;
-    font-size: 10px;
-    padding-top: 18px;
     height: 70px;
     width: 70px;
 }
 
+.content-left {
+    font-size: 10px;
+    padding-top: 18px;
+}
+
 .content-right {
-    flex: initial;
-    outline: 2px solid #364543;
-    border-radius: 5px;
-    text-align: center;
     font-size: 20px;
     padding-top: 20px;
-    height: 70px;
-    width: 70px;
 }
 
 .masthead {
@@ -53,13 +50,12 @@
 }
 
 .navbuttons-container {
-    border-style: solid none double none;
-    border-color: #364543;
-    border-width: 4px;
-
     display: flex;
     flex-wrap: wrap;
     flex: 1;
+    border-style: solid none double none;
+    border-color: #364543;
+    border-width: 4px;
     font-family: American Typewriter, serif;
     color: #364543;
     padding: 10px;
@@ -86,9 +82,101 @@
 }
 
 .main {
+    display: flex;
     flex: 1;
+
     /* border: 2px solid black; */
 }
+
+.main-left-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: center;
+    gap: 10px; 
+}
+
+.main-left-sub-1 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+.main-left-sub-2 {
+    flex: initial;
+    height: 500px;
+
+    border: 2px solid black;
+}
+
+.main-left-sub-3 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+.main-center-column {
+    display: flex;
+    flex-direction: column;
+    flex: 4;
+    text-align: center;
+    gap: 10px; 
+}
+
+.main-center-sub-1 {
+    flex: initial;
+    height: 500px;
+
+    border: 2px solid black;
+}
+
+.main-center-sub-2 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+.main-center-sub-3 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+.main-right-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    text-align: center;
+    gap: 10px; 
+}
+
+.main-right-sub-1 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+.main-right-sub-2 {
+    flex: initial;
+    height: 500px;
+
+    border: 2px solid black;
+}
+
+.main-right-sub-3 {
+    flex: initial;
+    height: 200px;
+
+    border: 2px solid black;
+}
+
+
+
 
 .title {
     /* border: 2px solid black; */
