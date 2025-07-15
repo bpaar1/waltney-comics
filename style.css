@@ -5,6 +5,14 @@
     background-color: #F5D4A9;
 }
 
+p {
+    font-size: 16px;
+    text-align: justify;
+    text-justify: inter-word;
+    text-indent: 10px;
+    font-family: "Crimson Pro", "EB Garamond", "Lora", "Spectral Regular";
+}
+
 .main-container {
     display: flex;
     flex: 1;
@@ -99,11 +107,9 @@
 
 .main-left-sub-1 {
     flex: initial;
-    height: 200px;
+    height: 132px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-left-sub-2 {
@@ -111,8 +117,6 @@
     height: 500px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-left-sub-3 {
@@ -120,8 +124,6 @@
     height: 200px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-center-column {
@@ -139,17 +141,15 @@
     height: 500px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-center-sub-2 {
     flex: initial;
-    height: 200px;
+    font-size: 50px;
+    font-family: "IM Fell English SC", "Playfair Display", "Cinzel", "Libre Baskerville Bold";
+    height: 100px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-center-sub-3 {
@@ -157,8 +157,6 @@
     height: 200px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-right-column {
@@ -176,8 +174,6 @@
     height: 200px;
     align-content: center; /* this is the property that centers text! */
     margin: 10px;
-
-    border: 2px solid black;
 }
 
 .main-right-sub-2 {
