@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f0e6d3;
+  --paper-2: #faf4e8;
+  --ink: #1c1208;
+  --ink-soft: #2a1d10;
+  --sepia: #8b6914;
+  --sepia-2: #a98425;
+  --dark: #2a1f14;
+  --dark-2: #1a130a;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #3a2e1f;
+  font-family: var(--font-body), Georgia, serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+/* ---------- Aged paper backdrop ---------- */
+.paper-bg {
+  position: relative;
+  background: var(--paper);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(120, 80, 20, 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(120, 80, 20, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(120, 80, 20, 0.2), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(120, 80, 20, 0.22), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255, 245, 220, 0.35), transparent 75%);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.4),
+    0 30px 60px -20px rgba(0, 0, 0, 0.55),
+    0 80px 120px -40px rgba(0, 0, 0, 0.5);
+}
+
+.paper-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 420px 420px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.paper-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.18  0 0 0 0 0.06  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 800px 800px;
+  mix-blend-mode: multiply;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.paper-bg-content {
+  position: relative;
+  z-index: 3;
+}
+
+/* Slim header paper variant (used on reader) */
+.paper-bg-slim {
+  background: var(--paper);
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 0% 50%, rgba(120, 80, 20, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 100% 50%, rgba(120, 80, 20, 0.16), transparent 70%);
+}
+.paper-bg-slim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 420px 420px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Dark reading area noise */
+.dark-bg-noise {
+  position: relative;
+  background: var(--dark);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 105, 20, 0.08), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(139, 105, 20, 0.06), transparent 70%);
+}
+.dark-bg-noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='12'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0.10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 420px 420px;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.dark-bg-noise-soft::before {
+  opacity: 0.45;
+}
+
+/* ---------- Rules ---------- */
+.rule {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+  margin: 0;
+}
+.rule-thick {
+  height: 0;
+  border: 0;
+  border-top: 3px solid var(--ink);
+  margin: 0;
+}
+.double-rule {
+  height: 5px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+}
+.triple-rule {
+  height: 8px;
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  position: relative;
+}
+.triple-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  border-top: 1px solid var(--ink);
+}
+
+/* Vertical column rule */
+.col-rule-v {
+  background: var(--ink);
+  width: 1px;
+}
+
+/* ---------- Comic-panel sepia-halftone scene placeholders ---------- */
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 60%, rgba(28, 18, 8, 0), rgba(28, 18, 8, 0.35) 70%, rgba(28, 18, 8, 0.55) 100%),
+    linear-gradient(180deg, #e6cf94 0%, #cda35a 65%, #8e6a2a 100%);
+}
+.scene-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(28, 18, 8, 0.85) 1px, transparent 1.4px);
+  background-size: 5px 5px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+.scene-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 30% 22% at 32% 42%, rgba(139, 105, 20, 0.65), transparent 70%),
+    radial-gradient(ellipse 22% 18% at 64% 58%, rgba(139, 105, 20, 0.5), transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.scene-frame {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(28, 18, 8, 0.7);
+  pointer-events: none;
+}
+
+.feature-panel-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(139, 105, 20, 0.55), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 70% 65%, rgba(28, 18, 8, 0.45), transparent 70%),
+    linear-gradient(180deg, #e8d6a8 0%, #d8b878 60%, #b88a3e 100%);
+}
+.feature-panel-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(28, 18, 8, 0.7) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.feature-panel-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    105deg,
+    rgba(28, 18, 8, 0.06) 0 2px,
+    transparent 2px 7px
+  );
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Multi-column body text with drop-cap ---------- */
+.body-cols {
+  column-count: 2;
+  column-gap: 28px;
+  column-rule: 1px solid var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.body-cols p {
+  margin: 0 0 10px;
+  text-indent: 1.2em;
+}
+.body-cols p:first-of-type {
+  text-indent: 0;
+}
+.body-cols p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 62px;
+  line-height: 0.85;
+  float: left;
+  padding: 6px 8px 0 0;
+  color: var(--ink);
+}
+
+.teaser-with-cap {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.teaser-with-cap::first-letter {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 0.9;
+  float: left;
+  padding: 3px 5px 0 0;
+}
+
+/* ---------- Print styles for the reader ---------- */
+@media print {
+  body {
+    background: white;
+  }
+  .no-print,
+  header,
+  footer,
+  nav,
+  .reader-pagenav,
+  .reader-meta,
+  .end-state {
+    display: none !important;
+  }
+  .reader-stage {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .frame-wrap {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  .comic-page {
+    width: 100% !important;
+    height: auto !important;
+    page-break-after: always;
+  }
+  .comic-page img {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+}

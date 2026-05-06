@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Waltney Comics — Vol. I, No. 1</title>
+<meta name="viewport" content="width=1280" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F0E6D3;
+    --paper-2:#FAF4E8;
+    --ink:#1C1208;
+    --ink-soft:#2a1d10;
+    --sepia:#8B6914;
+    --rule:#1C1208;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#3a2e1f;}
+  body{
+    font-family:"Libre Baskerville", Georgia, serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:geometricPrecision;
+  }
+
+  /* ---------- Paper ---------- */
+  .paper{
+    position:relative;
+    width:1280px;
+    margin:32px auto 64px;
+    background:var(--paper);
+    padding:36px 44px 56px;
+    /* Aged paper: subtle yellow edges + slight darkening at corners */
+    background-image:
+      radial-gradient(ellipse 60% 40% at 0% 0%, rgba(120,80,20,.18), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(120,80,20,.16), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgba(120,80,20,.20), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(120,80,20,.22), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(255,245,220,.35), transparent 75%);
+    box-shadow:
+      0 1px 0 rgba(0,0,0,.4),
+      0 30px 60px -20px rgba(0,0,0,.55),
+      0 80px 120px -40px rgba(0,0,0,.5);
+  }
+  .paper::before{
+    /* fibrous grain */
+    content:"";
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:420px 420px;
+    mix-blend-mode:multiply;
+    opacity:.55;
+    pointer-events:none;
+    z-index:2;
+  }
+  .paper::after{
+    /* coarser flecks */
+    content:"";
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='800'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.30  0 0 0 0 0.18  0 0 0 0 0.06  0 0 0 0.55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size:800px 800px;
+    mix-blend-mode:multiply;
+    opacity:.20;
+    pointer-events:none;
+    z-index:2;
+  }
+  .content{position:relative; z-index:3;}
+
+  /* ---------- Rules ---------- */
+  .rule{ height:0; border:0; border-top:1px solid var(--ink); margin:0; }
+  .rule-thick{ height:0; border:0; border-top:3px solid var(--ink); margin:0; }
+  .double-rule{
+    height:5px;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    background:transparent;
+  }
+  .triple-rule{
+    height:8px;
+    border-top:3px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    background:transparent;
+    position:relative;
+  }
+  .triple-rule::after{
+    content:""; position:absolute; left:0; right:0; top:5px;
+    border-top:1px solid var(--ink);
+  }
+
+  /* Divider with ornament on a rule */
+  .ornament-rule{
+    position:relative;
+    height:18px;
+    margin:8px 0 0;
+  }
+  .ornament-rule::before, .ornament-rule::after{
+    content:""; position:absolute; left:0; right:0;
+    border-top:1px solid var(--ink);
+  }
+  .ornament-rule::before{ top:6px; }
+  .ornament-rule::after{ top:11px; }
+  .ornament-rule .orn{
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    background:var(--paper);
+    padding:0 14px;
+    color:var(--ink);
+    font-family:"Old Standard TT", serif;
+    font-size:18px;
+    line-height:1;
+    letter-spacing:.4em;
+  }
+
+  /* ---------- Masthead ---------- */
+  .pre-masthead{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    font-family:"IM Fell English SC", serif;
+    font-size:11px; letter-spacing:.18em;
+    text-transform:uppercase;
+    padding:6px 2px 10px;
+  }
+  .pre-masthead .left{ font-style:italic; font-family:"IM Fell English", serif; text-transform:none; letter-spacing:.04em; font-size:12px;}
+  .pre-masthead .right{ font-style:italic; font-family:"IM Fell English", serif; text-transform:none; letter-spacing:.04em; font-size:12px;}
+
+  .masthead{
+    display:grid;
+    grid-template-columns: 160px 1fr 160px;
+    align-items:center;
+    gap:18px;
+    padding:8px 0 2px;
+    position:relative;
+  }
+  .masthead .title-block{ text-align:center; }
+  .masthead h1{
+    font-family:"Pirata One", "UnifrakturMaguntia", serif;
+    font-weight:400;
+    font-size:128px;
+    line-height:.92;
+    margin:0;
+    letter-spacing:.005em;
+    color:var(--ink);
+  }
+  .masthead .tagline{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:17px;
+    margin-top:4px;
+    color:var(--ink);
+    letter-spacing:.02em;
+  }
+
+  /* Flanking info boxes */
+  .info-box{
+    border:1px solid var(--ink);
+    padding:10px 12px;
+    text-align:center;
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.22em;
+    line-height:1.5;
+    position:relative;
+  }
+  .info-box::before{
+    content:"";
+    position:absolute; inset:3px;
+    border:1px solid var(--ink);
+    pointer-events:none;
+  }
+  .info-box .lg{
+    display:block;
+    font-family:"Playfair Display", serif;
+    font-weight:900;
+    font-size:22px;
+    letter-spacing:.04em;
+    margin:2px 0 4px;
+  }
+  .info-box .it{
+    display:block;
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    font-size:11px;
+    letter-spacing:.04em;
+    text-transform:none;
+    margin-top:2px;
+  }
+  .info-box .rule-mini{
+    border-top:1px solid var(--ink);
+    margin:5px 0;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.primary{
+    display:grid;
+    grid-template-columns: 1fr 1fr auto 1fr 1fr;
+    align-items:center;
+    padding:14px 8px 12px;
+    gap:0;
+  }
+  nav.primary a, nav.primary span.navitem{
+    font-family:"IM Fell English SC", serif;
+    font-size:18px;
+    letter-spacing:.34em;
+    text-decoration:none;
+    color:var(--ink);
+    text-align:center;
+    cursor:pointer;
+    padding:4px 0;
+    transition:color .15s;
+    font-weight:600;
+  }
+  nav.primary a:hover{ color:var(--sepia); }
+  nav.primary .date{
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    font-size:14px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    line-height:1;
+    padding:0 28px;
+    white-space:nowrap;
+    opacity:.85;
+  }
+
+  /* ---------- Lead row ---------- */
+  .lead-row{
+    display:grid;
+    grid-template-columns: 1fr 1px 0.55fr;
+    gap:0;
+    margin-top:18px;
+  }
+  .col-rule-v{ background:var(--ink); width:1px; }
+  .col-rule-v.thick{ width:1px; box-shadow:2px 0 0 var(--paper), 3px 0 0 var(--ink); }
+
+  /* Featured story */
+  .feature{ padding:0 22px 0 4px; }
+  .kicker{
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.32em;
+    text-align:center;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding:5px 0;
+    margin:0 0 14px;
+  }
+  .feature .panel{
+    width:100%;
+    aspect-ratio: 16 / 10;
+    background:var(--paper-2);
+    border:1px solid var(--ink);
+    position:relative;
+    overflow:hidden;
+  }
+  /* Comic panel placeholder rendered as a halftone/risograph-ish illustration */
+  .panel-plate{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 40%, rgba(139,105,20,.55), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 70% 65%, rgba(28,18,8,.45), transparent 70%),
+      linear-gradient(180deg, #e8d6a8 0%, #d8b878 60%, #b88a3e 100%);
+  }
+  .panel-plate::before{
+    /* halftone dots */
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(rgba(28,18,8,.7) 1px, transparent 1.4px);
+    background-size:6px 6px;
+    mix-blend-mode:multiply;
+    opacity:.55;
+  }
+  .panel-plate::after{
+    /* darker scratch overlay */
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(105deg, rgba(28,18,8,.06) 0 2px, transparent 2px 7px);
+    mix-blend-mode:multiply;
+  }
+  .panel-cap{
+    position:absolute; left:0; right:0; bottom:0;
+    background:rgba(240,230,211,.92);
+    border-top:1px solid var(--ink);
+    padding:6px 10px;
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    font-size:12px;
+    text-align:center;
+    letter-spacing:.02em;
+  }
+
+  .feature h2.headline{
+    font-family:"Playfair Display", serif;
+    font-weight:900;
+    font-size:64px;
+    line-height:.98;
+    letter-spacing:-.005em;
+    margin:18px 0 8px;
+    text-align:center;
+    text-transform:uppercase;
+  }
+  .feature .subhead{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:22px;
+    line-height:1.25;
+    text-align:center;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .byline{
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.28em;
+    text-align:center;
+    margin:8px 0 18px;
+  }
+  .byline em{
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    letter-spacing:.04em;
+    text-transform:none;
+  }
+
+  /* drop cap + body */
+  .body-cols{
+    column-count:2;
+    column-gap:28px;
+    column-rule:1px solid var(--ink);
+    font-family:"Libre Baskerville", serif;
+    font-size:13px;
+    line-height:1.55;
+    text-align:justify;
+    hyphens:auto;
+    -webkit-hyphens:auto;
+  }
+  .body-cols p{ margin:0 0 10px; text-indent:1.2em; }
+  .body-cols p:first-of-type{ text-indent:0; }
+  .body-cols p:first-of-type::first-letter{
+    font-family:"Playfair Display", serif;
+    font-weight:900;
+    font-size:62px;
+    line-height:.85;
+    float:left;
+    padding:6px 8px 0 0;
+    color:var(--ink);
+  }
+  .read-more{
+    text-align:center;
+    margin-top:14px;
+    font-family:"IM Fell English SC", serif;
+    font-size:12px;
+    letter-spacing:.32em;
+    border-top:1px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    padding:6px 0;
+  }
+  .read-more a{ color:var(--ink); text-decoration:none; }
+  .read-more a:hover{ color:var(--sepia); }
+
+  /* Right column */
+  .sidecol{ padding:0 4px 0 22px; }
+  .sidestory{ margin-bottom:18px; }
+  .sidestory + .sidestory{ border-top:1px solid var(--ink); padding-top:14px; }
+  .sidestory .thumb{
+    width:100%;
+    aspect-ratio: 4 / 3;
+    border:1px solid var(--ink);
+    background:var(--paper-2);
+    margin-bottom:10px;
+    position:relative;
+    overflow:hidden;
+  }
+  .sidestory h3{
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    font-size:24px;
+    line-height:1.05;
+    margin:6px 0 6px;
+    text-transform:uppercase;
+    letter-spacing:-.005em;
+  }
+  .sidestory .sub{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:14px;
+    margin:0 0 8px;
+    line-height:1.3;
+  }
+  .sidestory .teaser{
+    font-family:"Libre Baskerville", serif;
+    font-size:12px;
+    line-height:1.5;
+    margin:0 0 8px;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .sidestory .teaser::first-letter{
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    font-size:30px;
+    line-height:.9;
+    float:left;
+    padding:3px 5px 0 0;
+  }
+  .sidelink{
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.28em;
+    color:var(--ink);
+    text-decoration:none;
+    display:inline-block;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:1px;
+  }
+
+  /* About box */
+  .about-box{
+    border:1px solid var(--ink);
+    padding:14px 16px 16px;
+    margin-top:18px;
+    position:relative;
+    background:linear-gradient(180deg, rgba(250,244,232,.5), rgba(250,244,232,.1));
+  }
+  .about-box::before{
+    content:"";
+    position:absolute; inset:3px;
+    border:1px solid var(--ink);
+    pointer-events:none;
+  }
+  .about-box h4{
+    font-family:"IM Fell English SC", serif;
+    font-size:13px;
+    letter-spacing:.34em;
+    text-align:center;
+    margin:0 0 10px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--ink);
+  }
+  .about-box p{
+    font-family:"Libre Baskerville", serif;
+    font-size:12px;
+    line-height:1.55;
+    margin:0;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .about-box .sig{
+    font-family:"Pinyon Script", cursive;
+    font-size:24px;
+    text-align:right;
+    margin-top:8px;
+    color:var(--ink);
+  }
+
+  /* ---------- Section dividers ---------- */
+  .section-divider{
+    margin:32px 0 22px;
+    text-align:center;
+    position:relative;
+  }
+  .section-divider .lines{
+    position:absolute; left:0; right:0; top:50%;
+    height:0;
+    border-top:1px solid var(--ink);
+  }
+  .section-divider .lines::after{
+    content:""; position:absolute; left:0; right:0; top:4px;
+    border-top:1px solid var(--ink);
+  }
+  .section-divider .orn{
+    position:relative;
+    background:var(--paper);
+    display:inline-block;
+    padding:0 18px;
+    font-family:"Old Standard TT", serif;
+    color:var(--ink);
+    font-size:24px;
+    letter-spacing:.5em;
+  }
+
+  /* ---------- Below the fold: 3 cards ---------- */
+  .three-up{
+    display:grid;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
+    gap:0;
+    margin-top:6px;
+  }
+  .card{ padding:0 22px; }
+  .three-up > .card:first-child{ padding-left:4px; }
+  .three-up > .card:last-child{ padding-right:4px; }
+  .card .num{
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.34em;
+    text-align:center;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:6px;
+    margin-bottom:14px;
+  }
+  .card .thumb{
+    width:100%;
+    aspect-ratio: 5 / 4;
+    border:1px solid var(--ink);
+    background:var(--paper-2);
+    margin-bottom:12px;
+    position:relative; overflow:hidden;
+  }
+  .card h3{
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    font-size:26px;
+    line-height:1.05;
+    margin:6px 0 6px;
+    text-transform:uppercase;
+    text-align:center;
+  }
+  .card .sub{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:14px;
+    text-align:center;
+    margin:0 0 10px;
+  }
+  .card .teaser{
+    font-family:"Libre Baskerville", serif;
+    font-size:12px;
+    line-height:1.55;
+    text-align:justify;
+    hyphens:auto;
+    margin:0 0 10px;
+  }
+  .card .teaser::first-letter{
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    font-size:28px;
+    line-height:.9;
+    float:left;
+    padding:3px 5px 0 0;
+  }
+  .card .more{
+    text-align:center;
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.32em;
+    border-top:1px solid var(--ink);
+    padding-top:8px;
+  }
+  .card .more a{ color:var(--ink); text-decoration:none; }
+
+  /* ---------- Marquee strip ---------- */
+  .strip{
+    display:grid;
+    grid-template-columns: auto 1fr auto;
+    align-items:center;
+    gap:18px;
+    margin-top:28px;
+    padding:10px 4px;
+    border-top:3px solid var(--ink);
+    border-bottom:1px solid var(--ink);
+    position:relative;
+  }
+  .strip::after{
+    content:""; position:absolute; left:0; right:0; bottom:-4px;
+    border-top:1px solid var(--ink);
+  }
+  .strip .label{
+    font-family:"IM Fell English SC", serif;
+    font-size:13px;
+    letter-spacing:.34em;
+    padding-right:18px;
+    border-right:1px solid var(--ink);
+  }
+  .strip .items{
+    display:flex; justify-content:space-around;
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:14px;
+  }
+  .strip .items span{ padding:0 14px; border-right:1px solid var(--ink);}
+  .strip .items span:last-child{ border-right:0; }
+  .strip .more-btn{
+    font-family:"IM Fell English SC", serif;
+    font-size:12px;
+    letter-spacing:.3em;
+    padding-left:18px;
+    border-left:1px solid var(--ink);
+  }
+
+  /* ---------- Lower grid: 2 col with classifieds ---------- */
+  .lower{
+    display:grid;
+    grid-template-columns: 1.4fr 1px 1fr;
+    gap:0;
+    margin-top:28px;
+  }
+  .almanac{ padding:0 22px 0 4px; }
+  .classifieds{ padding:0 4px 0 22px; }
+  .section-title{
+    font-family:"Playfair Display", serif;
+    font-weight:900;
+    font-size:36px;
+    text-transform:uppercase;
+    text-align:center;
+    margin:0 0 6px;
+    line-height:1;
+  }
+  .section-sub{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:14px;
+    text-align:center;
+    margin:0 0 10px;
+  }
+
+  .almanac-table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:"Libre Baskerville", serif;
+    font-size:12px;
+  }
+  .almanac-table th, .almanac-table td{
+    border-top:1px solid var(--ink);
+    padding:6px 8px;
+    vertical-align:top;
+    text-align:left;
+  }
+  .almanac-table tr:last-child td{ border-bottom:1px solid var(--ink); }
+  .almanac-table th{
+    font-family:"IM Fell English SC", serif;
+    font-weight:400;
+    font-size:11px;
+    letter-spacing:.24em;
+  }
+  .almanac-table td.title{
+    font-family:"Playfair Display", serif;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:13px;
+  }
+  .almanac-table td.it{ font-style:italic; }
+  .almanac-table td.num{ text-align:right; font-variant-numeric:oldstyle-nums; }
+
+  .classifieds h5{
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.3em;
+    margin:14px 0 4px;
+  }
+  .classifieds p{
+    font-family:"Libre Baskerville", serif;
+    font-size:12px;
+    line-height:1.5;
+    margin:0 0 8px;
+    text-align:justify;
+    hyphens:auto;
+  }
+  .classifieds .ad{
+    border-top:1px solid var(--ink);
+    padding-top:8px;
+    margin-top:8px;
+  }
+  .classifieds .ad:first-of-type{ border-top:0; padding-top:0; margin-top:0; }
+  .classifieds .ad-head{
+    font-family:"Playfair Display", serif;
+    font-weight:900;
+    font-size:18px;
+    text-align:center;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    margin:0 0 4px;
+  }
+  .classifieds .ad-sub{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:13px;
+    text-align:center;
+    margin:0 0 6px;
+  }
+  .ad-flourish{
+    text-align:center;
+    font-family:"Old Standard TT", serif;
+    font-size:14px;
+    letter-spacing:.5em;
+    margin:4px 0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:36px;
+    padding-top:14px;
+    border-top:3px solid var(--ink);
+    position:relative;
+    font-family:"IM Fell English SC", serif;
+    font-size:11px;
+    letter-spacing:.28em;
+    text-align:center;
+    line-height:1.8;
+  }
+  footer::before{
+    content:""; position:absolute; left:0; right:0; top:4px;
+    border-top:1px solid var(--ink);
+  }
+  footer em{
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    text-transform:none;
+    letter-spacing:.04em;
+    font-size:12px;
+  }
+  footer .colophon{
+    font-family:"Playfair Display", serif;
+    font-style:italic;
+    font-size:13px;
+    letter-spacing:.02em;
+    text-transform:none;
+    margin-top:10px;
+  }
+  footer .imprint{
+    margin-top:8px;
+  }
+
+  /* ---------- Comic panel art (pure CSS placeholders, period-feeling) ---------- */
+  .scene{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 60%, rgba(28,18,8,.0), rgba(28,18,8,.35) 70%, rgba(28,18,8,.55) 100%),
+      linear-gradient(180deg, #e6cf94 0%, #cda35a 65%, #8e6a2a 100%);
+  }
+  .scene::before{
+    /* halftone */
+    content:""; position:absolute; inset:0;
+    background-image: radial-gradient(rgba(28,18,8,.85) 1px, transparent 1.4px);
+    background-size:5px 5px;
+    mix-blend-mode:multiply;
+    opacity:.45;
+  }
+  .scene::after{
+    /* mis-registration sepia layer */
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 30% 22% at 32% 42%, rgba(139,105,20,.65), transparent 70%),
+      radial-gradient(ellipse 22% 18% at 64% 58%, rgba(139,105,20,.5), transparent 70%);
+    mix-blend-mode:multiply;
+  }
+  .scene-frame{
+    position:absolute; inset:8px;
+    border:1px solid rgba(28,18,8,.7);
+    pointer-events:none;
+  }
+  .scene-label{
+    position:absolute; left:12px; bottom:10px; right:12px;
+    font-family:"IM Fell English", serif;
+    font-style:italic;
+    font-size:11px;
+    color:rgba(28,18,8,.85);
+    text-align:center;
+    z-index:2;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="paper">
+  <div class="content">
+
+    <!-- pre-masthead weather/edition line -->
+    <div class="pre-masthead">
+      <div class="left">Fair and mild — afternoon showers anticipated by evening · 64°</div>
+      <div class="right">Morning Edition · Monday, May 4, 2026</div>
+    </div>
+    <hr class="rule" />
+
+    <!-- MASTHEAD -->
+    <div class="masthead">
+      <aside class="info-box left-box">
+        <div>Three Cents</div>
+        <div class="rule-mini"></div>
+        <span class="lg">3¢</span>
+        <div class="rule-mini"></div>
+        <span class="it">per copy</span>
+      </aside>
+
+      <div class="title-block">
+        <h1>Waltney&nbsp;Comics</h1>
+        <div class="tagline">— weapons-grade quirk —</div>
+      </div>
+
+      <aside class="info-box right-box">
+        <div>Vol. I</div>
+        <div class="rule-mini"></div>
+        <span class="lg">No. 1</span>
+        <div class="rule-mini"></div>
+        <span class="it">Established 2026</span>
+      </aside>
+    </div>
+
+    <!-- Ornamental divider -->
+    <div class="ornament-rule">
+      <span class="orn">†  ☥  †</span>
+    </div>
+
+    <!-- NAV -->
+    <nav class="primary">
+      <a href="#">Home</a>
+      <a href="#">Comics</a>
+      <span class="date">Monday, May the Fourth, 2026</span>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+
+    <hr class="rule-thick" />
+
+    <!-- LEAD ROW -->
+    <div class="lead-row">
+
+      <!-- FEATURE -->
+      <article class="feature">
+        <div class="kicker">— The Particular Wonders Department · Story of the Week —</div>
+
+        <div class="panel">
+          <div class="panel-plate"></div>
+          <div class="scene-frame"></div>
+          <!-- silhouette content using inline svg, kept abstract -->
+          <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"
+               style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+            <defs>
+              <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="1.2" cy="1.2" r="1.1" fill="rgba(28,18,8,.55)"/>
+              </pattern>
+              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(28,18,8,.5)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <!-- floor -->
+            <rect x="0" y="360" width="800" height="140" fill="url(#hatch)"/>
+            <!-- back wall window -->
+            <rect x="540" y="60" width="200" height="200" fill="rgba(250,244,232,.7)" stroke="rgba(28,18,8,.9)"/>
+            <line x1="640" y1="60" x2="640" y2="260" stroke="rgba(28,18,8,.9)"/>
+            <line x1="540" y1="160" x2="740" y2="160" stroke="rgba(28,18,8,.9)"/>
+            <!-- machine cabinet -->
+            <rect x="80" y="180" width="340" height="200" fill="rgba(28,18,8,.75)"/>
+            <rect x="100" y="200" width="140" height="80" fill="rgba(250,244,232,.85)" stroke="rgba(28,18,8,.9)"/>
+            <rect x="260" y="200" width="140" height="80" fill="url(#dots)"/>
+            <!-- dials -->
+            <circle cx="135" cy="330" r="18" fill="none" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <circle cx="195" cy="330" r="18" fill="none" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <circle cx="255" cy="330" r="18" fill="none" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <circle cx="315" cy="330" r="18" fill="none" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <circle cx="375" cy="330" r="18" fill="none" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <line x1="135" y1="330" x2="148" y2="320" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <line x1="195" y1="330" x2="180" y2="318" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <line x1="255" y1="330" x2="265" y2="316" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <line x1="315" y1="330" x2="315" y2="312" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <line x1="375" y1="330" x2="362" y2="320" stroke="rgba(250,244,232,.9)" stroke-width="2"/>
+            <!-- antenna -->
+            <line x1="250" y1="180" x2="250" y2="80" stroke="rgba(28,18,8,.9)" stroke-width="2"/>
+            <circle cx="250" cy="76" r="6" fill="rgba(28,18,8,.9)"/>
+            <path d="M250 80 Q 270 50 300 60" stroke="rgba(28,18,8,.7)" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+            <path d="M250 80 Q 230 50 200 60" stroke="rgba(28,18,8,.7)" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+
+            <!-- scientist silhouette -->
+            <g fill="rgba(28,18,8,.92)">
+              <ellipse cx="490" cy="170" rx="34" ry="38"/>
+              <!-- hair tuft -->
+              <path d="M462 142 Q 470 116 498 122 Q 510 108 528 130 Q 540 122 538 144 Q 524 150 510 144 Q 488 152 462 142Z"/>
+              <!-- spectacle outlines -->
+              <circle cx="478" cy="168" r="7" fill="rgba(250,244,232,.92)" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+              <circle cx="502" cy="168" r="7" fill="rgba(250,244,232,.92)" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+              <line x1="485" y1="168" x2="495" y2="168" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+              <!-- mustache -->
+              <path d="M470 188 Q 490 196 510 188 Q 502 200 490 200 Q 478 200 470 188Z"/>
+              <!-- bow tie -->
+              <path d="M475 218 L 490 226 L 505 218 L 505 234 L 490 226 L 475 234 Z"/>
+              <!-- coat -->
+              <path d="M430 240 Q 490 230 550 240 L 560 380 L 420 380 Z"/>
+              <!-- arm pointing -->
+              <path d="M430 260 L 360 290 L 364 302 L 436 274 Z"/>
+            </g>
+
+            <!-- thought lightning to head -->
+            <g stroke="rgba(28,18,8,.9)" stroke-width="2" fill="none">
+              <path d="M450 130 L 430 110 L 446 108 L 426 88" />
+              <path d="M530 130 L 552 108 L 536 106 L 558 86" />
+            </g>
+
+            <!-- dog silhouette, foreground -->
+            <g fill="rgba(28,18,8,.95)">
+              <ellipse cx="640" cy="380" rx="80" ry="28"/>
+              <path d="M580 380 Q 580 320 620 320 L 660 320 Q 700 320 700 360 L 700 380 Z"/>
+              <!-- head -->
+              <ellipse cx="710" cy="340" rx="34" ry="26"/>
+              <!-- ear -->
+              <path d="M724 322 Q 740 296 736 332 Z"/>
+              <!-- snout -->
+              <path d="M736 344 Q 760 342 758 354 Q 754 360 736 358 Z"/>
+              <!-- eye -->
+              <circle cx="716" cy="336" r="2.5" fill="rgba(250,244,232,.95)"/>
+              <!-- tail -->
+              <path d="M580 360 Q 560 340 568 320 Q 580 326 590 354 Z"/>
+              <!-- legs -->
+              <rect x="600" y="392" width="10" height="22"/>
+              <rect x="640" y="392" width="10" height="22"/>
+              <rect x="680" y="392" width="10" height="22"/>
+            </g>
+
+            <!-- speech bubble from dog -->
+            <g>
+              <path d="M520 286 Q 530 248 588 252 L 720 252 Q 760 252 760 280 Q 760 308 720 308 L 600 308 L 580 322 L 590 308 Q 520 308 520 286Z"
+                    fill="rgba(250,244,232,.96)" stroke="rgba(28,18,8,.95)" stroke-width="1.6"/>
+              <text x="640" y="285" text-anchor="middle"
+                    font-family="UnifrakturMaguntia, serif" font-size="24" fill="rgba(28,18,8,.95)">supper, presently?</text>
+            </g>
+          </svg>
+          <div class="panel-cap">FIG. I. — Prof. Cephus Haimel, of Shefflington, demonstrates his apparatus to an interested terrier.</div>
+        </div>
+
+        <div class="byline">
+          By <em>Wm. P. Hargrove</em> · Special Correspondent &nbsp;·&nbsp; Illustrated by <em>R. T. Polk</em>
+        </div>
+
+        <h2 class="headline">Cephus Haimel's<br/>Mind&nbsp;Reading Computer</h2>
+        <p class="subhead">Shefflington Science Building's most peculiar experiment yet — a humble dog reads circles round the faculty.</p>
+
+        <div class="body-cols">
+          <p>It was on a damp Tuesday last that Professor Cephus Haimel, late of the Shefflington Science Building, threw open the doors of his fourth-floor laboratory and admitted, for the first time, a single curious witness — and one obliging spaniel — to the operation of an instrument he calls, with no great modesty, the Cogitatron.</p>
+          <p>The apparatus, a cabinet of brass dials and humming valves no taller than a writing-desk, is reported by the Professor to translate the unspoken thoughts of any creature placed before its receiving aerial into ordinary plain English, printed upon a ribbon of telegraph tape at the rate of nineteen words a minute. Whether by Providence or by clever wiring, the first sentence so produced was attributed to a small terrier named Buttons.</p>
+          <p>Faculty reaction has, predictably, ranged from the enthusiastic to the apoplectic. The Department of Mathematics has demanded an inquiry; the Department of Letters has demanded an interview with the dog. We have obliged both, and report the findings within.</p>
+        </div>
+
+        <div class="read-more">
+          <a href="Cephus Haimel.html">Read the Full Story &nbsp;→</a>
+        </div>
+      </article>
+
+      <div class="col-rule-v"></div>
+
+      <!-- SIDE COL -->
+      <aside class="sidecol">
+        <div class="kicker">— Also This Week —</div>
+
+        <article class="sidestory">
+          <div class="thumb">
+            <div class="scene"></div>
+            <div class="scene-frame"></div>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"
+                 style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+              <!-- moon -->
+              <circle cx="320" cy="70" r="34" fill="rgba(250,244,232,.92)" stroke="rgba(28,18,8,.9)"/>
+              <circle cx="312" cy="64" r="4" fill="rgba(28,18,8,.4)"/>
+              <circle cx="328" cy="80" r="3" fill="rgba(28,18,8,.4)"/>
+              <!-- rooftops -->
+              <path d="M0 220 L 0 180 L 50 180 L 50 150 L 110 150 L 110 200 L 170 200 L 170 130 L 240 130 L 240 200 L 320 200 L 320 170 L 400 170 L 400 220 Z" fill="rgba(28,18,8,.92)"/>
+              <!-- chimneys -->
+              <rect x="60" y="120" width="14" height="30" fill="rgba(28,18,8,.92)"/>
+              <rect x="200" y="100" width="14" height="30" fill="rgba(28,18,8,.92)"/>
+              <!-- airship silhouette -->
+              <ellipse cx="160" cy="80" rx="60" ry="16" fill="rgba(28,18,8,.92)"/>
+              <rect x="142" y="92" width="36" height="10" fill="rgba(28,18,8,.92)"/>
+              <line x1="148" y1="96" x2="148" y2="106" stroke="rgba(28,18,8,.92)" stroke-width="1.5"/>
+              <line x1="172" y1="96" x2="172" y2="106" stroke="rgba(28,18,8,.92)" stroke-width="1.5"/>
+              <!-- foreground figure on rooftop -->
+              <g fill="rgba(28,18,8,.95)">
+                <ellipse cx="270" cy="180" rx="9" ry="11"/>
+                <path d="M256 200 Q 270 190 284 200 L 286 230 L 254 230 Z"/>
+                <path d="M286 210 L 310 196 L 312 204 L 288 220 Z"/>
+              </g>
+              <!-- floor -->
+              <rect x="0" y="220" width="400" height="80" fill="url(#hatch)"/>
+            </svg>
+            <div class="panel-cap">A NIGHT VISITOR ABOVE BARNHAM-ON-LEA</div>
+          </div>
+          <h3>The Lamp-Lighter's Curious Confession</h3>
+          <p class="sub">Mr. Aldous Greaves spies a brass dirigible — and a smaller mystery aboard.</p>
+          <p class="teaser">Our serial returns this week to the rooftops, where a man with a long pole and a longer memory swears he saw, between the third and fourth chimney of Hadlow Row, something that could not possibly have been there.</p>
+          <a class="sidelink" href="#">Read &nbsp;→</a>
+        </article>
+
+        <article class="sidestory">
+          <div class="thumb">
+            <div class="scene"></div>
+            <div class="scene-frame"></div>
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"
+                 style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+              <!-- table -->
+              <rect x="40" y="200" width="320" height="14" fill="rgba(28,18,8,.92)"/>
+              <rect x="60" y="214" width="10" height="60" fill="rgba(28,18,8,.92)"/>
+              <rect x="330" y="214" width="10" height="60" fill="rgba(28,18,8,.92)"/>
+              <!-- teapot -->
+              <ellipse cx="140" cy="180" rx="42" ry="22" fill="rgba(28,18,8,.92)"/>
+              <path d="M180 178 Q 200 168 200 188" fill="none" stroke="rgba(28,18,8,.92)" stroke-width="6"/>
+              <rect x="132" y="148" width="16" height="12" fill="rgba(28,18,8,.92)"/>
+              <!-- steam (thought) -->
+              <path d="M140 142 Q 150 122 138 110 Q 124 100 138 80" stroke="rgba(28,18,8,.85)" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+              <!-- teacup -->
+              <path d="M250 188 Q 260 210 290 210 Q 320 210 330 188 Z" fill="rgba(28,18,8,.92)"/>
+              <!-- wee creature peeking from cup -->
+              <g fill="rgba(250,244,232,.95)" stroke="rgba(28,18,8,.95)" stroke-width="1.4">
+                <ellipse cx="290" cy="186" rx="10" ry="8"/>
+                <circle cx="287" cy="184" r="1.3" fill="rgba(28,18,8,.95)"/>
+                <circle cx="293" cy="184" r="1.3" fill="rgba(28,18,8,.95)"/>
+                <path d="M285 192 Q 290 196 295 192" fill="none"/>
+              </g>
+              <!-- background frame -->
+              <rect x="20" y="40" width="80" height="60" fill="none" stroke="rgba(28,18,8,.85)" stroke-width="2"/>
+              <line x1="20" y1="40" x2="100" y2="100" stroke="rgba(28,18,8,.85)"/>
+              <line x1="100" y1="40" x2="20" y2="100" stroke="rgba(28,18,8,.85)"/>
+              <!-- floor hatch -->
+              <rect x="0" y="274" width="400" height="26" fill="url(#hatch)"/>
+            </svg>
+            <div class="panel-cap">TEA AT MRS. PENNINGTON'S, AS USUAL</div>
+          </div>
+          <h3>Madame Pennington's Improbable Tea</h3>
+          <p class="sub">A pot of Darjeeling, a doubting vicar, and one very unexpected guest.</p>
+          <p class="teaser">No one in the parish would believe what Mrs. Pennington has been keeping in her second-best teacup since Lent. We have, with some difficulty, persuaded her to allow our illustrator a closer look.</p>
+          <a class="sidelink" href="#">Read &nbsp;→</a>
+        </article>
+
+        <div class="about-box">
+          <h4>About Waltney Comics</h4>
+          <p>Waltney Comics is an independent broadsheet of comic-strip fiction, printed weekly for the curious and the contrarian. We publish original serials, single-panel curiosities, and the occasional very long footnote — assembled by a small editorial concern with no patience for the ordinary.</p>
+          <div class="sig">— The Editors</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Section divider -->
+    <div class="section-divider">
+      <span class="lines"></span>
+      <span class="orn">†  ☥  ☨  ☥  †</span>
+    </div>
+
+    <!-- 3 cards -->
+    <div class="three-up">
+      <article class="card">
+        <div class="num">— Number Three —</div>
+        <div class="thumb">
+          <div class="scene"></div>
+          <div class="scene-frame"></div>
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"
+               style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+            <!-- bicycle -->
+            <g fill="none" stroke="rgba(28,18,8,.95)" stroke-width="3">
+              <circle cx="120" cy="220" r="56"/>
+              <circle cx="280" cy="220" r="56"/>
+              <line x1="120" y1="220" x2="220" y2="160"/>
+              <line x1="220" y1="160" x2="280" y2="220"/>
+              <line x1="220" y1="160" x2="200" y2="120"/>
+              <line x1="195" y1="120" x2="225" y2="120"/>
+              <line x1="280" y1="220" x2="270" y2="170"/>
+              <circle cx="270" cy="170" r="4" fill="rgba(28,18,8,.95)"/>
+            </g>
+            <!-- rider -->
+            <g fill="rgba(28,18,8,.95)">
+              <circle cx="220" cy="100" r="16"/>
+              <path d="M210 116 L 230 116 L 240 160 L 200 160 Z"/>
+              <path d="M200 160 L 180 200 L 192 206 L 212 168 Z"/>
+            </g>
+            <!-- sky lines -->
+            <g stroke="rgba(28,18,8,.55)" stroke-width="1.4" fill="none">
+              <path d="M30 60 Q 100 50 180 70"/>
+              <path d="M40 80 Q 120 70 200 90"/>
+            </g>
+            <rect x="0" y="276" width="400" height="44" fill="url(#hatch)"/>
+          </svg>
+          <div class="panel-cap">A WAGER, A WHEEL, AND A WAGER LOST</div>
+        </div>
+        <h3>Mr. Quibble<br/>Goes a-Wheeling</h3>
+        <p class="sub">In which a clerk attempts the County Loop on a borrowed velocipede.</p>
+        <p class="teaser">There were, by the postmaster's reckoning, seventeen good reasons not to let Mr. Quibble take the Hadley road that morning. He was not informed of any of them.</p>
+        <div class="more"><a href="#">Read &nbsp;→</a></div>
+      </article>
+
+      <div class="col-rule-v"></div>
+
+      <article class="card">
+        <div class="num">— Number Four —</div>
+        <div class="thumb">
+          <div class="scene"></div>
+          <div class="scene-frame"></div>
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"
+               style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+            <!-- bookshelf -->
+            <rect x="20" y="40" width="360" height="220" fill="none" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+            <line x1="20" y1="100" x2="380" y2="100" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+            <line x1="20" y1="160" x2="380" y2="160" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+            <line x1="20" y1="220" x2="380" y2="220" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+            <!-- books -->
+            <g fill="rgba(28,18,8,.92)">
+              <rect x="30" y="46" width="14" height="50"/>
+              <rect x="48" y="50" width="10" height="46"/>
+              <rect x="62" y="44" width="18" height="52"/>
+              <rect x="84" y="48" width="12" height="48"/>
+              <rect x="100" y="50" width="14" height="46"/>
+              <rect x="118" y="46" width="20" height="50"/>
+              <rect x="142" y="50" width="10" height="46"/>
+              <rect x="156" y="44" width="14" height="52"/>
+              <rect x="174" y="48" width="22" height="48"/>
+              <rect x="200" y="50" width="10" height="46"/>
+              <rect x="214" y="46" width="14" height="50"/>
+              <rect x="232" y="44" width="22" height="52"/>
+              <rect x="258" y="50" width="14" height="46"/>
+              <rect x="276" y="46" width="14" height="50"/>
+              <rect x="294" y="48" width="20" height="48"/>
+              <rect x="318" y="44" width="14" height="52"/>
+              <rect x="336" y="50" width="14" height="46"/>
+              <rect x="354" y="46" width="20" height="50"/>
+            </g>
+            <!-- one book glowing/pulled out -->
+            <rect x="170" y="106" width="22" height="50" fill="rgba(250,244,232,.95)" stroke="rgba(28,18,8,.95)" stroke-width="2"/>
+            <g stroke="rgba(28,18,8,.65)" stroke-width="1.4" fill="none">
+              <path d="M165 100 L 158 92"/>
+              <path d="M196 100 L 204 92"/>
+              <path d="M180 96 L 180 86"/>
+            </g>
+            <!-- lower shelf books -->
+            <g fill="rgba(28,18,8,.92)">
+              <rect x="30" y="170" width="18" height="48"/>
+              <rect x="50" y="166" width="14" height="52"/>
+              <rect x="66" y="172" width="20" height="46"/>
+              <rect x="90" y="170" width="14" height="48"/>
+              <rect x="108" y="172" width="14" height="46"/>
+              <rect x="124" y="166" width="20" height="52"/>
+              <rect x="148" y="170" width="14" height="48"/>
+              <rect x="164" y="172" width="14" height="46"/>
+              <rect x="182" y="170" width="22" height="48"/>
+              <rect x="208" y="166" width="14" height="52"/>
+              <rect x="224" y="170" width="14" height="48"/>
+              <rect x="242" y="172" width="20" height="46"/>
+              <rect x="266" y="170" width="14" height="48"/>
+              <rect x="282" y="166" width="14" height="52"/>
+              <rect x="300" y="172" width="22" height="46"/>
+              <rect x="326" y="170" width="14" height="48"/>
+              <rect x="344" y="170" width="14" height="48"/>
+              <rect x="362" y="172" width="14" height="46"/>
+            </g>
+            <!-- floor -->
+            <rect x="0" y="276" width="400" height="44" fill="url(#hatch)"/>
+          </svg>
+          <div class="panel-cap">VOLUME XIV: NOT WHERE IT WAS LAST WEEK</div>
+        </div>
+        <h3>The Library that<br/>Reordered Itself</h3>
+        <p class="sub">A municipal mystery, told in fourteen overdue volumes.</p>
+        <p class="teaser">Patrons of the Wadhurst Free Library have lately complained that the books have, of their own accord, swapped shelves overnight. The librarian denies all involvement, but smiles too readily.</p>
+        <div class="more"><a href="#">Read &nbsp;→</a></div>
+      </article>
+
+      <div class="col-rule-v"></div>
+
+      <article class="card">
+        <div class="num">— Number Five —</div>
+        <div class="thumb">
+          <div class="scene"></div>
+          <div class="scene-frame"></div>
+          <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"
+               style="position:absolute;inset:0;width:100%;height:100%;z-index:1;">
+            <!-- pier silhouette -->
+            <rect x="0" y="220" width="400" height="6" fill="rgba(28,18,8,.95)"/>
+            <line x1="40" y1="226" x2="40" y2="280" stroke="rgba(28,18,8,.95)" stroke-width="3"/>
+            <line x1="120" y1="226" x2="120" y2="280" stroke="rgba(28,18,8,.95)" stroke-width="3"/>
+            <line x1="200" y1="226" x2="200" y2="280" stroke="rgba(28,18,8,.95)" stroke-width="3"/>
+            <line x1="280" y1="226" x2="280" y2="280" stroke="rgba(28,18,8,.95)" stroke-width="3"/>
+            <line x1="360" y1="226" x2="360" y2="280" stroke="rgba(28,18,8,.95)" stroke-width="3"/>
+            <!-- person fishing -->
+            <g fill="rgba(28,18,8,.95)">
+              <circle cx="180" cy="180" r="11"/>
+              <path d="M170 192 L 190 192 L 196 220 L 164 220 Z"/>
+              <path d="M196 196 L 246 170 L 250 178 L 200 204 Z"/>
+            </g>
+            <line x1="246" y1="174" x2="290" y2="240" stroke="rgba(28,18,8,.85)" stroke-width="1.5"/>
+            <!-- waves -->
+            <g stroke="rgba(28,18,8,.85)" stroke-width="1.6" fill="none">
+              <path d="M0 250 Q 30 240 60 250 T 120 250 T 180 250 T 240 250 T 300 250 T 360 250 T 420 250"/>
+              <path d="M0 268 Q 30 258 60 268 T 120 268 T 180 268 T 240 268 T 300 268 T 360 268 T 420 268"/>
+            </g>
+            <!-- huge fish silhouette beneath -->
+            <g fill="rgba(28,18,8,.7)">
+              <ellipse cx="290" cy="282" rx="80" ry="14"/>
+              <path d="M210 282 L 180 270 L 180 294 Z"/>
+            </g>
+            <!-- sun -->
+            <circle cx="60" cy="60" r="22" fill="none" stroke="rgba(28,18,8,.85)" stroke-width="2"/>
+            <g stroke="rgba(28,18,8,.85)" stroke-width="1.5">
+              <line x1="60" y1="22" x2="60" y2="6"/>
+              <line x1="60" y1="98" x2="60" y2="114"/>
+              <line x1="22" y1="60" x2="6" y2="60"/>
+              <line x1="98" y1="60" x2="114" y2="60"/>
+              <line x1="34" y1="34" x2="22" y2="22"/>
+              <line x1="86" y1="86" x2="98" y2="98"/>
+              <line x1="86" y1="34" x2="98" y2="22"/>
+              <line x1="34" y1="86" x2="22" y2="98"/>
+            </g>
+          </svg>
+          <div class="panel-cap">A LITTLE BIGGER THAN ANTICIPATED</div>
+        </div>
+        <h3>The Pier-End<br/>Angler's Reward</h3>
+        <p class="sub">A patient man, a tin of bait, and an oversight in scale.</p>
+        <p class="teaser">Mr. Sallow had been fishing the same pier for thirty-one summers without incident. The thirty-second summer is, by all accounts, going somewhat differently.</p>
+        <div class="more"><a href="#">Read &nbsp;→</a></div>
+      </article>
+    </div>
+
+    <!-- Marquee -->
+    <div class="strip">
+      <span class="label">Inside This Issue</span>
+      <div class="items">
+        <span>The Wireless Almanac</span>
+        <span>Letters to the Editor</span>
+        <span>Aunt Velma's Counsel</span>
+        <span>The Crossword Diabolique</span>
+        <span>Saturday Funnies</span>
+      </div>
+      <span class="more-btn">All Departments &nbsp;→</span>
+    </div>
+
+    <!-- Lower section -->
+    <div class="lower">
+      <div class="almanac">
+        <h2 class="section-title">The Almanac</h2>
+        <p class="section-sub">A weekly register of strips, serials, and unscheduled marvels.</p>
+
+        <table class="almanac-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Day</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th class="num" style="width:14%;">Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monday next</td>
+              <td class="title">The Cogitatron, ch. ii</td>
+              <td class="it">W. P. Hargrove</td>
+              <td class="num">14</td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td class="title">Quibble &amp; Co.</td>
+              <td class="it">A. Tinsley-Booth</td>
+              <td class="num">6</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td class="title">Lamp-Lighter, pt. iii</td>
+              <td class="it">M. Ó Cathasaigh</td>
+              <td class="num">9</td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td class="title">Pennington's Tea</td>
+              <td class="it">Edith Whyte</td>
+              <td class="num">5</td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td class="title">The Reordered Library</td>
+              <td class="it">H. R. Strood</td>
+              <td class="num">8</td>
+            </tr>
+            <tr>
+              <td>Saturday</td>
+              <td class="title">Pier-End Angler</td>
+              <td class="it">J. Sallow (post.)</td>
+              <td class="num">7</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td class="title">— Reader's Choice —</td>
+              <td class="it">As determined by post</td>
+              <td class="num">var.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col-rule-v"></div>
+
+      <aside class="classifieds">
+        <h2 class="section-title">Notices</h2>
+        <p class="section-sub">Subscriptions, dispatches, and small advertisements.</p>
+
+        <div class="ad">
+          <div class="ad-head">Subscribe by Post</div>
+          <div class="ad-sub">A year of Waltney delivered, weekly, in plain wrapper.</div>
+          <p>One dollar &amp; fifty cents per annum, postage included. Address all remittances to the Subscription Clerk, P.O. Box 14, Waltney-on-the-Thames.</p>
+          <div class="ad-flourish">† ☥ †</div>
+        </div>
+
+        <div class="ad">
+          <div class="ad-head">Submit a Strip</div>
+          <div class="ad-sub">Original serials and single-panels considered.</div>
+          <p>The editors will read manuscripts of fewer than 24 panels by appointment, Tuesdays after three o'clock. Please bring exactly two copies and modest expectations.</p>
+        </div>
+
+        <div class="ad">
+          <div class="ad-head">Letters Welcomed</div>
+          <div class="ad-sub">Especially those of a contrary disposition.</div>
+          <p>Correspondence may be telegraphed, posted, or — in extremity — dropped through the mail-slot at No. 11, Argyle Street. The vicious will be printed first.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div>Published Weekly &nbsp;·&nbsp; The Waltney Press, Argyle Street &nbsp;·&nbsp; Waltney-on-the-Thames</div>
+      <div class="colophon">— Set in Playfair, Baskerville, &amp; Fell types — Printed upon honest paper —</div>
+      <div class="imprint"><em>Copyright</em> · 2026 · The Editors and Proprietors &nbsp;·&nbsp; All Rights Reserved Throughout the Empire &amp; Beyond</div>
+    </footer>
+
+  </div>
+</div>
+
+</body>
+</html>
